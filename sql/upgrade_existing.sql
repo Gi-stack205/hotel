@@ -1,0 +1,42 @@
+-- LORENCE non-destructive upgrade for an EXISTING database.
+USE lorence_hotel;
+
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS capacity TINYINT UNSIGNED NOT NULL DEFAULT 4;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS user_id INT UNSIGNED NULL;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS promo_code VARCHAR(50) NULL;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS discount_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  phone VARCHAR(30) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS promotions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(50) NOT NULL UNIQUE,
+  description VARCHAR(255) NOT NULL,
+  discount_percent DECIMAL(5,2) NOT NULL DEFAULT 0,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  booking_id INT UNSIGNED NOT NULL, room_id INT UNSIGNED NOT NULL,
+  guest_name VARCHAR(150) NOT NULL, rating TINYINT UNSIGNED NOT NULL,
+  comment TEXT NOT NULL, status ENUM('Pending','Published','Hidden') NOT NULL DEFAULT 'Pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_reviews_status (status)
+) ENGINE=InnoDB;
+
+UPDATE rooms SET capacity=CASE WHEN category='Standard' THEN 2 WHEN category='Deluxe' THEN 3 WHEN category='Suite' THEN 4 WHEN category='Presidential' THEN 6 ELSE 4 END WHERE capacity=4;
+
+INSERT IGNORE INTO promotions(code,description,discount_percent,start_date,end_date,active) VALUES
+('WELCOME10','Welcome offer for new reservations',10,CURDATE(),DATE_ADD(CURDATE(),INTERVAL 1 YEAR),1),
+('LUXURY15','Seasonal luxury stay discount',15,CURDATE(),DATE_ADD(CURDATE(),INTERVAL 6 MONTH),1);

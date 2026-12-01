@@ -1,0 +1,39 @@
+:root{--gold:#d6b36a;--navy:#10141c;color-scheme:dark} body{background:#0d1016;color:#f0ede7} .nav,.nav.dark{background:#151a23;color:#f0ede7;position:sticky;top:0;z-index:50;box-shadow:0 4px 20px #0002} .nav a{color:#fff} .hero{background-color:#10141c}.hero-content{color:white}.booking-form,.booking-summary,.room-wide,.stat-card,.rc,.review-card,.room-filters{border-radius:18px;box-shadow:0 8px 30px #0005} .booking-form,.booking-summary,.room-wide,.stat-card,.rc,.room-filters{background:#191f29;color:#f0ede7} .btn,.btn-reserve{border-radius:8px;background:#151a23;color:#f0ede7;border:1px solid #c5a059} input,select,textarea{border-radius:8px!important;max-width:100%} :focus-visible{outline:3px solid #c5a059;outline-offset:3px} .upgrade-panel{max-width:1050px;margin:32px auto;padding:24px;background:#191f29;color:#f0ede7;border-radius:18px;box-shadow:0 8px 30px #0005}.upgrade-panel form{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}.upgrade-panel label{display:grid;gap:5px}.upgrade-panel input,.upgrade-panel select,.upgrade-panel textarea{padding:10px;border:1px solid #414957;background:#191f29;color:#f0ede7}.upgrade-panel article{padding:16px 0;border-bottom:1px solid #343b48}.upgrade-panel a{color:#e4c47e;text-decoration:underline}.upgrade-panel .btn{color:#151515}.upgrade-panel h1{font-size:clamp(28px,5vw,48px)} #estimate{padding:14px;background:#0d1016;color:#f0ede7;border-radius:8px;margin:12px 0} @media(max-width:700px){.nav{flex-wrap:wrap;height:auto!important;padding:12px!important}.nav nav{display:flex!important;flex-wrap:wrap;gap:10px}.upgrade-panel{margin:12px}.room-filters{display:flex;flex-wrap:wrap}.upgrade-panel form>*{max-width:100%}} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Dark luxury theme — shared by guest and administration pages. */
+@media screen {
+body{background:#0d1016;color:#f0ede7}
+.nav,.nav.dark{background:#111620;border-bottom:1px solid #303746}
+.nav .logo,.nav nav a.active,.nav nav a:hover{color:#e4c47e}
+.logo span{color:#b7bdc9}
+.booking-bar,.page-title,.experience,.room-card,.room-wide,.booking-form,.booking-summary,.login-form,.payment-form,.confirm-card,.stat-card,.rc,.review-card,.room-filters,.upgrade-panel{background:#191f29;color:#f0ede7;border:1px solid #303746}
+.login-form,.payment-form,.room-card,.confirm-card{border-radius:18px}
+input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea,.upgrade-panel input,.upgrade-panel select,.upgrade-panel textarea{background:#10151e;color:#f0ede7;border:1px solid #414957;accent-color:#d6b36a}
+input::placeholder,textarea::placeholder{color:#aab2c0;opacity:1}
+input[type=checkbox],input[type=radio]{accent-color:#d6b36a}
+.btn,.btn-reserve,.upgrade-panel .btn{background:#d6b36a;color:#14171c;border-color:#d6b36a;font-weight:600}
+.btn:hover,.btn-reserve:hover,.upgrade-panel .btn:hover{background:#f0d18e;color:#14171c;border-color:#f0d18e}
+.text-link,.eyebrow,.upgrade-panel a,.login-form a{color:#e4c47e}
+.booking-form label,.booking-bar label,.stat-label,.room-info p:not(.eyebrow),.intro>p:last-child,.features p,.page-title p:last-child,.confirmation>p:not(.eyebrow),.payment-summary p,footer,.room-bottom small,.confirm-grid{color:#b7bdc9}
+.table-wrap{background:#191f29;border:1px solid #303746;border-radius:12px;overflow-x:auto}
+.table-wrap th{background:#111620;color:#e4c47e}.table-wrap td{color:#e5e7eb;border-color:#303746}
+#estimate{background:#10151e;color:#f0ede7;border:1px solid #414957}
+}
+/* Preserve paper receipt and QR readability. */
+.receipt-sheet{color-scheme:light}.payx-qr{color-scheme:light}
+@media print{html,body{color-scheme:light;background:#fff!important;color:#111!important}}
+
+.availability-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.calendar-day,.stay-progress span{padding:12px;border:1px solid #665638;background:#191f29;color:#e9d19a;border-radius:8px}.calendar-day:disabled{opacity:.45;cursor:not-allowed}.stay-progress{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.stay-progress .reached{background:#d6b36a;color:#10141c}.calendar-day:not(:disabled):hover{background:#d6b36a;color:#10141c}.calendar-table td{min-width:65px;text-align:center}.calendar-table .busy{background:#634d27;color:#fff}.calendar-table .free{background:#17392e;color:#e0f5e8}
+@media screen{.theme-switch{position:fixed;bottom:16px;right:16px;z-index:1000;padding:10px 15px;border:1px solid #a98b4e;border-radius:30px;background:#d6b36a;color:#151922;cursor:pointer}.checkin-pass canvas{max-width:100%;height:auto}.checkin-pass input{width:100%}.photo-dialog{max-width:90vw;max-height:90vh;background:#191f29;color:white;border:1px solid #d6b36a}.photo-dialog img{display:block;max-width:80vw;max-height:75vh;object-fit:contain}#scan-video{max-width:320px;width:100%}html[data-theme=light] body{background:#f5f0e6;color:#252525}html[data-theme=light] :is(.nav,.nav.dark,.booking-bar,.page-title,.experience,.room-card,.room-wide,.booking-form,.booking-summary,.login-form,.payment-form,.confirm-card,.stat-card,.rc,.review-card,.room-filters,.upgrade-panel,.table-wrap){background:#fff;color:#252525;border-color:#ddd2bc}html[data-theme=light] :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea,#estimate){background:#fff;color:#252525;border-color:#b9b0a0}html[data-theme=light] :is(.nav a,.logo span,.eyebrow,.upgrade-panel a,.text-link,.stat-label,.room-info p,.booking-form label,.booking-bar label,.table-wrap td,.confirm-grid){color:#534522}html[data-theme=light] .table-wrap th{background:#eee5d5;color:#534522}html[data-theme=light] input::placeholder{color:#666}}
+@media print{.theme-switch{display:none}}
+
+/* Admin navigation: keep links aligned and prevent clipped branding. */
+@media screen {
+.nav.dark.admin-nav {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; width:calc(100% - 32px); max-width:1600px; margin:12px auto 0; left:auto; right:auto; height:auto; min-height:68px; padding:12px 22px; border-radius:18px;}
+.admin-nav > .logo {flex:0 0 auto; white-space:nowrap; font-size:22px;}
+.admin-nav > nav {display:flex!important; flex:1 1 650px; min-width:0; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px;}
+.admin-nav > nav > a {white-space:nowrap; font-size:12px; letter-spacing:1px; line-height:1.4; padding:8px 0;}
+.admin-nav > .btn {display:inline-flex!important; flex:0 0 auto; align-items:center; justify-content:center; white-space:nowrap; padding:10px 16px; line-height:1.4;}
+@media(max-width:1000px){.admin-nav > nav{order:3;flex-basis:100%;justify-content:center}.nav.dark.admin-nav{padding:12px 16px;gap:8px 12px}}
+@media(max-width:480px){.admin-nav > nav{gap:4px 12px}.admin-nav > nav > a{font-size:11px}.admin-nav > .logo{font-size:19px}}
+}

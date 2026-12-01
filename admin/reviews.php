@@ -1,0 +1,12 @@
+<?php
+require "auth.php"; require "../config.php"; require "../csrf.php";
+if($_SERVER['REQUEST_METHOD']==='POST' && csrf_verify()){
+  $id=(int)($_POST['id']??0); $status=$_POST['status']??'';
+  if(in_array($status,['Published','Hidden','Pending'],true)){ $q=$conn->prepare("UPDATE reviews SET status=? WHERE id=?"); $q->bind_param("si",$status,$id); $q->execute(); }
+}
+$reviews=$conn->query("SELECT rv.*,r.name AS room_name FROM reviews rv JOIN rooms r ON r.id=rv.room_id ORDER BY rv.created_at DESC");
+?>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reviews | LORENCE ADMIN</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/refresh.css?v=admin3"><script defer src="../js/refresh.js"></script><script defer src="../js/extra.js"></script></head>
+<body><header class="nav dark admin-nav"><a class="logo" href="../index.php">LORENCE <span>ADMIN</span></a><nav><a href="dashboard.php">Dashboard</a><a href="index.php">Reservations</a><a href="rooms.php">Rooms</a><a href="reviews.php" class="active">Reviews</a><a href="logout.php">Logout</a></nav></header>
+<main class="admin"><p class="eyebrow">ADMINISTRATION</p><h1>Guest Reviews</h1><div class="table-wrap"><table><tr><th>Guest</th><th>Room</th><th>Rating</th><th>Comment</th><th>Status</th><th>Action</th></tr><?php while($r=$reviews->fetch_assoc()):?><tr><td><?=htmlspecialchars($r['guest_name'])?></td><td><?=htmlspecialchars($r['room_name'])?></td><td><?=str_repeat('★',(int)$r['rating'])?></td><td><?=htmlspecialchars($r['comment'])?></td><td><?=htmlspecialchars($r['status'])?></td><td><form method="post" style="display:flex;gap:8px;align-items:center"><?=csrf_field()?><input type="hidden" name="id" value="<?=$r['id']?>"><select name="status"><option <?=$r['status']==='Published'?'selected':''?>>Published</option><option <?=$r['status']==='Pending'?'selected':''?>>Pending</option><option <?=$r['status']==='Hidden'?'selected':''?>>Hidden</option></select><button class="text-link" type="submit" style="background:none;border:0;cursor:pointer">SAVE</button></form></td></tr><?php endwhile;?></table></div></main>
+<script src="../js/spatial.js" defer></script></body></html>

@@ -1,0 +1,48 @@
+LORENCE GRAND HOTEL - UPDATED VERSION
+
+1. DATABASE
+Nothing to import if you already have the lorence_hotel database: the site now adds any missing tables/columns by itself.
+Only for a brand-new empty install: import sql/lorence_setup.sql (WARNING: it deletes the existing lorence_hotel database).
+(sql/upgrade_existing.sql is no longer needed; it only works on MariaDB/XAMPP.)
+
+2. NEW CUSTOMER LOGIN
+Open: http://localhost/lorence_hotel/login.php
+Create an account at: http://localhost/lorence_hotel/register.php
+After login, use My Account to see booking history.
+
+3. ADMIN LOGIN
+Open: http://localhost/lorence_hotel/admin/login.php
+Username: admin
+Password: ChangeMe123!
+Change the password after testing.
+
+4. NEW FEATURES
+- Room availability search by dates, guests, and category
+- Guest capacity per room
+- Promo codes WELCOME10 and LUXURY15
+- Customer accounts and booking history
+- Guest reviews
+- Admin review moderation
+- Admin promotions manager
+- Special Offers section on homepage
+
+5. IMPORTANT
+The PHP project expects MySQL database name: lorence_hotel
+XAMPP should have Apache and MySQL running.
+
+6. FIXES (round 1)
+- Create Account / Login pages crashed (missing helpers include) - fixed.
+- Booking insert had a broken SQL statement (INSERTINTObookings) - fixed.
+- config.php now auto-creates the new tables/columns (users, promotions, reviews, capacity, promo columns),
+  so you no longer have to import the SQL for the new features to show up.
+- SITE_URL is now auto-detected from the folder name.
+Put the folder in C:\xampp\htdocs\ and open http://localhost/lorence_hotel/
+
+7. PAYMENT FIXES (round 2)
+- Existing databases were missing the payment columns (payment_status, payment_method, payment_reference, ...). They are now added automatically.
+- GCash number and bank details are now set in config.php (PAY_GCASH_NUMBER, PAY_BANK_ACCOUNT_NO, ...). EDIT THEM to your real details.
+- Reference number is validated; errors are caught instead of crashing.
+- Online (PayMongo) total now matches promo discounts exactly.
+- Admin can MARK PAID or REJECT a submitted reference (guest is asked to pay again).
+- Receipt shows the promo discount line.
+- Guest review form saved the name wrongly - fixed.

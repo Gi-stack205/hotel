@@ -1,0 +1,62 @@
+.payx{max-width:880px;margin:0 auto;padding:54px 5% 90px;color:#eee}
+.payx-steps{list-style:none;display:flex;gap:0;margin:0 0 34px;padding:0}
+.payx-steps li{flex:1;display:flex;align-items:center;gap:10px;font-size:12px;color:#888;position:relative}
+.payx-steps li+li::before{content:'';position:absolute;left:-50%;right:50%;top:14px;height:1px;background:rgba(255,255,255,.14);z-index:0}
+.payx-steps i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:12px;background:#15161a;border:1px solid rgba(255,255,255,.18)}
+.payx-steps li.done{color:#9fd6a8}.payx-steps li.done i{background:#9fd6a8;color:#0b0c0e;border-color:#9fd6a8}
+.payx-steps li.now{color:#f1e6c8}.payx-steps li.now i{border-color:#d6b36a;color:#d6b36a}
+.payx-summary{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start;padding:28px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.035);margin-bottom:22px}
+.payx-ref{margin:0 0 6px;font:600 11px Montserrat,sans-serif;letter-spacing:2px;color:#d6b36a}
+.payx-summary h1{font:500 40px/1.1 'Cormorant Garamond',serif;margin:0 0 10px}
+.payx-stay{margin:0;color:#bdbdbd;font-size:14px;line-height:1.6}
+.payx-hold{display:inline-block;margin:16px 0 0;padding:7px 14px;border-radius:99px;border:1px solid rgba(143,195,164,.5);color:#8fc3a4;font-size:12px}
+.payx-hold b{font-variant-numeric:tabular-nums;letter-spacing:1px}
+.payx-hold.low{border-color:rgba(224,146,95,.6);color:#e0925f}
+.payx-hold.out{border-color:rgba(217,139,139,.6);color:#d98b8b}
+.payx-bill{margin:0;display:grid;gap:10px}
+.payx-bill div{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:#cfcfcf}
+.payx-bill dt,.payx-bill dd{margin:0}
+.payx-bill .off dd{color:#9fd6a8}
+.payx-bill .total{padding-top:12px;margin-top:2px;border-top:1px solid rgba(255,255,255,.12);align-items:baseline}
+.payx-bill .total dt{font-size:13px;color:#f3f3f3}
+.payx-bill .total dd{font:600 34px 'Cormorant Garamond',serif;color:#f1e6c8;font-variant-numeric:lining-nums}
+
+.payx-manual{margin-top:22px}
+.payx-form{display:grid;gap:18px;padding-top:6px}
+.payx-label{margin:10px 0 0;font:600 13px Montserrat,sans-serif;color:#f3f3f3}
+.payx-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.payx-method{cursor:pointer;display:block}
+.payx-method input{position:absolute;opacity:0;pointer-events:none}
+.payx-card{display:block;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(10,11,13,.55);transition:border-color .15s,background .15s}
+.payx-card small{display:block;font-size:11px;color:#8b8b8b;margin-bottom:4px}
+.payx-card b{font:600 20px 'Cormorant Garamond',serif;color:#eee}
+.payx-method:hover .payx-card{border-color:rgba(214,179,106,.5)}
+.payx-method input:checked+.payx-card{border-color:#d6b36a;background:rgba(214,179,106,.1)}
+.payx-method input:focus-visible+.payx-card{outline:2px solid #d6b36a;outline-offset:2px}
+
+.payx-panel{display:none;padding:20px 22px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.payx-panel.show{display:block}
+html:not(.js) .payx-panel{display:block;margin-bottom:12px}
+.payx-pay-grid{display:grid;gap:10px}
+.payx-copy-row{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;font-size:13px}
+.payx-copy-row span{color:#8b8b8b;font-size:12px}
+.payx-copy-row b{font-weight:500;color:#f3f3f3;font-size:16px;word-break:break-all}
+.payx-copy{background:none;border:1px solid rgba(214,179,106,.55);color:#d6b36a;border-radius:99px;padding:5px 14px;font-size:11px;cursor:pointer;font-family:inherit}
+.payx-copy:hover{background:rgba(214,179,106,.12)}
+.payx-copy.ok{border-color:#9fd6a8;color:#9fd6a8}
+.payx-qr{display:block;width:180px;max-width:100%;margin:18px 0 0;border-radius:12px;background:#fff;padding:8px}
+.payx-steps-list{margin:18px 0 6px;padding-left:20px;color:#bdbdbd;font-size:13px;line-height:1.8}
+.payx-ref-field{display:grid;gap:8px}
+.payx-ref-field input{font-size:18px;letter-spacing:1px}
+.payx-ref-field small{color:#8b8b8b;font-size:12px}
+#payx-submit.is-disabled,#payx-submit:disabled{opacity:.45;cursor:not-allowed}
+
+@media(max-width:720px){
+  .payx-summary{grid-template-columns:1fr}
+  .payx-steps li{font-size:11px;flex-direction:column;align-items:flex-start;gap:6px}
+  .payx-copy-row{grid-template-columns:1fr auto}
+  .payx-copy-row span{grid-column:1/-1}
+}
+
+/* Hotel GCash QR payment */
+.payx-qr-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:20px auto;max-width:440px}.payx-qr-wrap .payx-qr{display:block;width:min(100%,420px);height:auto;object-fit:contain;border-radius:12px;background:#fff;padding:8px}.payx-gcash-note{line-height:1.6;margin:12px 0;color:inherit}
